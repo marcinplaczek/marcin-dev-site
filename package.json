@@ -1,0 +1,26 @@
+{
+	"name": "my-astro-app",
+	"type": "module",
+	"version": "0.0.1",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro build && wrangler dev",
+		"astro": "astro",
+		"deploy": "astro build && wrangler deploy",
+		"cf-typegen": "wrangler types"
+	},
+	"dependencies": {
+		"@astrojs/cloudflare": "^13.5.0",
+		"@astropub/icons": "^0.2.0",
+		"astro": "^6.3.1",
+		"nanostores": "^1.3.0",
+		"sass": "^1.97.3"
+	},
+	"devDependencies": {
+		"@types/node": "^24.1.0",
+		"prettier": "^3.8.1",
+		"prettier-plugin-astro": "^0.14.1",
+		"wrangler": "^4.26.0"
+	}
+}

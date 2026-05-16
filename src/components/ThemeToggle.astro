@@ -1,0 +1,65 @@
+---
+import * as Icon from '@astropub/icons'
+---
+
+<button id="theme-toggle" class="icon-button" aria-label="Toggle theme">
+    <Icon.Sun id="sun-icon" size={16} />
+    <Icon.Moon id="moon-icon" size={16} style="display: none;" />
+</button>
+
+<style lang="scss">
+    .icon-button {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.275rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 1.5rem;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: var(--hover-background);
+        }
+    }
+</style>
+
+<script>
+    import { isDarkMode, setTheme } from '@/stores/theme';
+
+    const button = document.getElementById('theme-toggle');
+    const sunIcon = document.getElementById('sun-icon');
+    const moonIcon = document.getElementById('moon-icon');
+    const html = document.documentElement;
+
+    // Initialize from store
+    const initialDark = isDarkMode.get();
+    applyTheme(initialDark);
+
+    // Subscribe to store changes
+    isDarkMode.subscribe((isDark) => {
+        applyTheme(isDark);
+    });
+
+    button?.addEventListener('click', () => {
+        const currentDark = isDarkMode.get();
+        setTheme(!currentDark);
+    });
+
+    function applyTheme(isDark: boolean) {
+        // Update class on html element
+        if (isDark) {
+            html.classList.add('dark');
+            sunIcon!.style.display = 'none';
+            moonIcon!.style.display = 'flex';
+        } else {
+            html.classList.remove('dark');
+            sunIcon!.style.display = 'flex';
+            moonIcon!.style.display = 'none';
+        }
+    }
+</script>
